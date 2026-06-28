@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pi Web Frontend</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">π</span>
+    <span class="title">Pi Web Frontend</span>
+    <span id="status-dot" class="dot dot-off" title="进程状态"></span>
+  </div>
+  <div class="cwd-bar">
+    <label for="cwd-input">工作目录</label>
+    <input id="cwd-input" type="text" spellcheck="false" placeholder="/path/to/project" />
+    <button id="cwd-apply" title="切换工作目录（会重启 Pi 子进程）">切换</button>
+    <button id="cwd-pick" title="提示：可粘贴路径">?</button>
+  </div>
+  <div class="actions">
+    <select id="model-select" title="切换模型"></select>
+    <button id="new-session-btn" title="在当前工作目录下新建对话">+ 新建对话</button>
+    <button id="abort-btn" title="中止当前生成" disabled>中止</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="chat-pane">
+    <div id="messages" class="messages"></div>
+    <form id="composer" class="composer">
+      <textarea id="input" rows="2" placeholder="给 Pi 发消息… (Enter 发送, Shift+Enter 换行)" autofocus></textarea>
+      <button type="submit" id="send-btn">发送</button>
+    </form>
+  </section>
+
+  <aside id="log-panel" class="log-pane collapsed">
+    <div class="log-header">
+      <span class="log-title">运行日志</span>
+      <div class="log-tabs">
+        <button class="tab active" data-tab="timeline">执行时间线</button>
+        <button class="tab" data-tab="payloads">LLM 提示词</button>
+        <button class="tab" data-tab="raw">原始事件</button>
+      </div>
+      <button id="log-clear" class="log-clear" title="清空日志">清空</button>
+    </div>
+    <div class="log-body">
+      <div id="log-timeline" class="tab-panel active"></div>
+      <div id="log-payloads" class="tab-panel"></div>
+      <div id="log-raw" class="tab-panel"></div>
+    </div>
+  </aside>
+</main>
+
+<button id="log-toggle" class="log-toggle" title="显示/隐藏 日志面板">日志</button>
+
+<script src="app.js"></script>
+</body>
+</html>

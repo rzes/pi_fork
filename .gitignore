@@ -3,6 +3,8 @@ dist/
 *.log
 .DS_Store
 *.tsbuildinfo
+# Pi Web Frontend local agent config (when PI_CODING_AGENT_DIR is used)
+.pi-web-agent/
 # packages/*/node_modules/
 packages/*/dist/
 packages/*/dist-chrome/
